@@ -45,6 +45,8 @@
 
 		public string[] PurchaseUpgrade(string type) {
 			string[] returnValue = new string[2];
+			returnValue[0] = "";
+			returnValue[1] = "";
 
 			switch (type) {
 				case "dvd":
@@ -56,7 +58,6 @@
 						dvdPrice = (int)(4.0 / 3.0 * dvdPrice);
 					}
 
-					returnValue[0] = "";
 					returnValue[1] = $"DVD\n{dvdPrice}";
 					break;
 				case "morePerClick":
@@ -68,7 +69,6 @@
 						morePerClickPrice = (int)(2 * morePerClickPrice);
 					}
 
-					returnValue[0] = "";
 					returnValue[1] = $"Click+\n{morePerClickPrice}";
 					break;
 				case "morePerWallHit":
@@ -83,7 +83,6 @@
 						break;
 					}
 
-					returnValue[0] = "";
 					returnValue[1] = $"DHit+\n{morePerHitPrice}";
 					break;
 				case "dvdSound":
@@ -93,11 +92,9 @@
 						dvdSoundOn = true;
 
 						returnValue[0] = "dvdSound";
-						returnValue[1] = "";
 						break;
 					}
 
-					returnValue[0] = "";
 					returnValue[1] = $"Sound\n{dvdSoundPrice}";
 					break;
 				case "rain":
@@ -110,7 +107,6 @@
 						break;
 					}
 
-					returnValue[0] = "";
 					returnValue[1] = $"Rain\n{rainPrice}";
 					break;
 				case "title":
@@ -121,7 +117,6 @@
 						break;
 					}
 
-					returnValue[0] = "";
 					returnValue[1] = $"Title\n{titlePrice}";
 					break;
 				case "critHits":
@@ -134,7 +129,6 @@
 						break;
 					}
 
-					returnValue[0] = "";
 					returnValue[1] = $"CritHit\n{GS.criticalHitPrice}";
 					break;
 			}
