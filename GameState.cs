@@ -8,12 +8,18 @@
 			stimulationPerWallHit = 1;
 
 			dvdSoundOn = false;
-
 			raining = false;
-
 			criticalHits = false;
+			cornerHits = false;
 
 			clientSize = clientsize;
+
+			dvdList = new List<DVD>();
+			upgradeButtons = new List<UpgradeButton>();
+
+			dvdPrice = 3;
+			morePerClickPrice = 25;
+			morePerHitPrice = 100;
 		}
 
 		private Size clientSize;
@@ -24,14 +30,15 @@
 		public int stimulationPerWallHit;
 
 		// Prices
-		public int dvdPrice = 3;
-		public int morePerHitPrice = 100;
-		public int morePerClickPrice = 25;
+		public int dvdPrice;
+		public int morePerHitPrice;
+		public int morePerClickPrice;
 
 		public const int criticalHitPrice = 75;
 		public const int titlePrice = 25;
 		public const int dvdSoundPrice = 150;
 		public const int rainPrice = 300;
+		public const int dvdCornerHitPrice = 400;
 
 		public bool dvdSoundOn;
 
@@ -39,9 +46,20 @@
 
 		public bool criticalHits;
 
-		public List<DVD> dvdList = new List<DVD>();
+		public bool cornerHits;
 
-		public List<UpgradeButton> upgradeButtons = new List<UpgradeButton>();
+		public List<DVD> dvdList;
+
+		public List<UpgradeButton> upgradeButtons;
+
+		public bool CheckIfWon() {
+			if (stimulationCount >= 2500) {
+				return true;
+			}
+			else {
+				return false;
+			}
+		}
 
 		public string[] PurchaseUpgrade(string type) {
 			string[] returnValue = new string[2];
@@ -130,6 +148,18 @@
 					}
 
 					returnValue[1] = $"CritHit\n{GS.criticalHitPrice}";
+					break;
+				case "dvdCornerHit":
+					if (stimulationCount >= dvdCornerHitPrice) {
+						stimulationCount -= dvdCornerHitPrice;
+
+						cornerHits = true;
+
+						returnValue[0] = "dvdCornerHit";
+						break;
+					}
+
+					returnValue[1] = $"Cornr\n{dvdCornerHitPrice}";
 					break;
 			}
 

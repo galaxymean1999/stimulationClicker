@@ -64,7 +64,7 @@ namespace stimulationClicker
 				int wallHit = d.move(dt);
 
 				if (wallHit > 0) {
-					gs.stimulationCount += wallHit == 1 ? gs.stimulationPerWallHit : gs.stimulationPerWallHit * 5;
+					gs.stimulationCount += wallHit >= 2 && gs.cornerHits ? gs.stimulationPerWallHit * 10 : gs.stimulationPerWallHit;
 
 					if (gs.dvdSoundOn) {
 						dvdSound.Play();
@@ -87,6 +87,11 @@ namespace stimulationClicker
 				foreach (RainDrop drop in rainDrops) {
 					drop.fall(dt);
 				}
+			}
+
+			if (gs.CheckIfWon()) {
+				l_win.Visible = true;
+				timer1.Enabled = false;
 			}
 
 			this.Invalidate();
@@ -139,6 +144,9 @@ namespace stimulationClicker
 			else if (gs.stimulationCount > 150 && !UpgradeButtonsContain("rain") && !gs.raining) {
 				AddButton("rain", $"Rain\n{GS.rainPrice}");
 			}
+			else if (gs.stimulationCount > 300 && !UpgradeButtonsContain("dvdCornerHit") && !gs.cornerHits) {
+				AddButton("dvdCornerHit", $"Cornr\n{GS.dvdCornerHitPrice}");
+			}
 
 			CenterButtons();
 		}
@@ -181,21 +189,30 @@ namespace stimulationClicker
 			if (type == "") {
 				return;
 			}
-			
-			int i = 0;
-
-			foreach (UpgradeButton btn in gs.upgradeButtons) {
-				if (btn.type == type) {
+			else if (type == "*") {
+				foreach (UpgradeButton btn in gs.upgradeButtons) {
 					Controls.Remove(btn);
-					gs.upgradeButtons.RemoveAt(i);
-
-					CenterButtons();
-
-					break;
 				}
 
-				i++;
+				gs.upgradeButtons = new List<UpgradeButton>();
 			}
+			else {
+				int i = 0;
+
+				foreach (UpgradeButton btn in gs.upgradeButtons) {
+					if (btn.type == type) {
+						Controls.Remove(btn);
+						gs.upgradeButtons.RemoveAt(i);
+
+						CenterButtons();
+
+						break;
+					}
+
+					i++;
+				}
+			}
+				
 		}
 
 		private bool UpgradeButtonsContain(string type) {
@@ -227,11 +244,30 @@ namespace stimulationClicker
 			}
 		}
 
+		private void TurnOffAllSound() {
+			dvdSound.Stop();
+			rainSound.Stop();
+			rainSound.Position = TimeSpan.Zero;
+		}
+
 		private void Form1_FormClosed(object sender, FormClosedEventArgs e) {
 			rainDropBrush.Dispose();
 			dvdTexture.Dispose();
 			dvdSound.Dispose();
 			rainSound.Close();
+		}
+
+		private void b_reset_Click(object sender, EventArgs e) {
+			RemoveUpgradeButton("*");
+
+			gs = new GS(ClientSize);
+
+			TurnOffAllSound();
+
+			Controls.Remove(l_stimulation);
+			l_stimulation.Visible = false;
+
+			l_win.Visible = false;
 		}
 	}
 }
